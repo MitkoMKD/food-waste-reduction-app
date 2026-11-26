@@ -1,1 +1,15 @@
-/node_modules
+# Dependencies
+node_modules/
+
+# Framework and build output
+.next/
+.open-next/
+.wrangler/
+
+# TypeScript and tool caches
+*.tsbuildinfo
+
+# Local environment files
+.env
+.env.*
+!.env.example

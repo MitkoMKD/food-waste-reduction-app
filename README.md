@@ -213,6 +213,44 @@ Open:
 - `http://localhost:3000`
 - `http://localhost:3000/api-docs`
 
+## Cloudflare Deployment
+
+The project includes OpenNext for Cloudflare and Wrangler configuration.
+
+### Requirements
+
+- A Cloudflare account
+- Wrangler authentication: `npx wrangler login`
+- An externally accessible PostgreSQL database
+- Cloudflare secret variables for production
+
+The local database URL cannot be reached by Cloudflare. Use a hosted PostgreSQL provider or an equivalent public connection string.
+
+Configure production secrets:
+
+```powershell
+npx wrangler secret put DATABASE_URL
+npx wrangler secret put JWT_SECRET
+npx wrangler secret put STRIPE_SECRET_KEY
+```
+
+`STRIPE_SECRET_KEY` is optional. Apply the database schema before deploying or point `DATABASE_URL` to a database that already has the CrumbSave schema:
+
+```powershell
+npx drizzle-kit push
+npm run deploy
+```
+
+Local Cloudflare preview:
+
+```powershell
+npm run preview
+```
+
+The preview runs at `http://127.0.0.1:8787` by default.
+
+Generated `.open-next/`, `.wrangler/`, and `.next/` directories are excluded from source control.
+
 ## Production Build
 
 ```powershell
