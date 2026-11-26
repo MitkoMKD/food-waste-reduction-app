@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -13,7 +13,6 @@ import {
   User as UserIcon,
   Leaf,
   ChevronDown,
-  Languages,
   Menu,
   X,
 } from "lucide-react";
@@ -81,19 +80,6 @@ export function Navbar() {
 
         {/* Right Controls */}
         <div className="hidden items-center gap-2.5 md:flex">
-          <label className="relative flex h-9 items-center rounded-full border border-[#E8E3DA] bg-white text-xs font-semibold text-[#1C1917] shadow-xs">
-            <Languages className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-[#1B4332]" />
-            <select
-              value={locale}
-              onChange={(event) => setLocale(event.target.value as Locale)}
-              aria-label="Language"
-              className="h-full cursor-pointer rounded-full bg-transparent pl-7 pr-7 outline-none"
-            >
-              <option value="en">English</option>
-              <option value="mk">Македонски</option>
-              <option value="sq">Shqip</option>
-            </select>
-          </label>
           {loading ? (
             <div className="h-9 w-28 animate-pulse rounded-full bg-[#E8E3DA]" />
           ) : user ? (

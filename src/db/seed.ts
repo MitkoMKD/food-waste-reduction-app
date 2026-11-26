@@ -13,12 +13,10 @@ import { hashPassword } from "@/infrastructure/auth/jwt";
 let seedPromise: Promise<void> | null = null;
 
 export async function ensureSeedData(): Promise<void> {
-  if (!seedPromise) {
-    seedPromise = runSeedIfEmpty().catch((err) => {
-      seedPromise = null;
-      throw err;
-    });
-  }
+  seedPromise ??= runSeedIfEmpty().catch((err) => {
+    seedPromise = null;
+    throw err;
+  });
   return seedPromise;
 }
 

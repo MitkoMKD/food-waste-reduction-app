@@ -17,10 +17,10 @@ import {
 } from "@/domain/entities";
 
 interface BakeriesClientProps {
-  initialBusinesses: BusinessSummaryDTO[];
+  readonly initialBusinesses: readonly BusinessSummaryDTO[];
 }
 
-export function BakeriesClient({ initialBusinesses }: BakeriesClientProps) {
+export function BakeriesClient({ initialBusinesses }: Readonly<BakeriesClientProps>) {
   const [city, setCity] = useState("All");
 
   const filtered = initialBusinesses.filter((b) =>
