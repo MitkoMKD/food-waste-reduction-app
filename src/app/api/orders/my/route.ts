@@ -5,15 +5,21 @@ import {
 } from "@/application/services/orderService";
 import { handleApiError, requireAuth } from "@/app/api/_lib/http";
 import { DomainError } from "@/domain/rules";
+import { z } from "zod";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
   try {
     const authUser = await requireAuth(req);
-    const scope = req.nextUrl.searchParams.get("scope");
+    const scope = z.enum(["business", "customer"]).optional().safeParse(
+      req.nextUrl.searchParams.get("scope") ?? undefined
+    );
+    if (!scope.success) {
+      throw scope.error;
+    }
 
-    if (scope === "business") {
+    if (scope.data === "business") {
       if (authUser.role !== "Business") {
         throw new DomainError(
           "Only Business accounts can view incoming bakery orders",
